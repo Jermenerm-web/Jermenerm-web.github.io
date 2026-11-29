@@ -1,9 +1,8 @@
 /* Pixie Stick's Bakery - main style sheet */
 
-/* Smooth scrolling for the nav links; scroll-padding keeps headings from hiding under the sticky nav */
+/* Smooth scrolling (used by the back-to-top button) */
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5em;
 }
 
 body {
@@ -85,6 +84,21 @@ main {
     max-width: 960px;
     margin: 0 auto;
     padding: 1em 1.5em;
+    min-height: 50vh;
+    animation: pageIn 0.5s ease both;
+}
+
+/* Each page fades in softly when you move to it from the nav */
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 h2 {
@@ -184,6 +198,38 @@ footer a {
     color: #FFFFFF;
 }
 
+/* Placeholder notes for content that is coming soon */
+.coming-soon {
+    background-color: #F3ECFC;
+    border: 2px dashed #B79CF2;
+    border-radius: 14px;
+    padding: 0.8em 1em;
+    margin-top: 1.5em;
+    font-style: italic;
+}
+
+/* Link button inside a card */
+.card-link {
+    display: inline-block;
+    margin-top: 0.5em;
+    padding: 0.4em 1.1em;
+    border-radius: 20px;
+    background-color: #FF6FA5;
+    color: #FFFFFF;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.card-link:hover {
+    background-color: #D6336C;
+    transform: translateY(-2px);
+}
+
+header a {
+    display: inline-block;
+}
+
 /* Fade and slide sections in as they scroll into view (only when JavaScript is running) */
 .js .reveal {
     opacity: 0;
@@ -261,9 +307,6 @@ footer a {
         font-size: 1.6em;
     }
 
-    html {
-        scroll-padding-top: 4em;
-    }
 }
 
 /* Respect visitors who prefer less motion */
@@ -272,8 +315,10 @@ footer a {
         scroll-behavior: auto;
     }
 
+    main,
     .js .reveal,
     .card,
+    .card-link,
     .card img,
     nav a,
     #back-to-top {
