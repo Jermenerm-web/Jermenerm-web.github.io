@@ -4,26 +4,8 @@
 document.documentElement.classList.add('js');
 
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var navLinks = document.querySelectorAll('nav a[href^="#"]');
-var sections = document.querySelectorAll('main section[id]');
 
-// 1. Highlight the nav link for the section that is currently in view
-var navObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-            var id = entry.target.id === 'welcome' ? 'top' : entry.target.id;
-            navLinks.forEach(function (link) {
-                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-            });
-        }
-    });
-}, { rootMargin: '-35% 0px -55% 0px' });
-
-sections.forEach(function (section) {
-    navObserver.observe(section);
-});
-
-// 2. Fade and slide elements in as they scroll into view
+// 1. Fade and slide elements in as they scroll into view
 var revealObserver = new IntersectionObserver(function (entries, observer) {
     entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -37,7 +19,7 @@ document.querySelectorAll('.reveal').forEach(function (element) {
     revealObserver.observe(element);
 });
 
-// 3. Back-to-top button: show it after scrolling down, glide to the top when clicked
+// 2. Back-to-top button: show it after scrolling down, glide to the top when clicked
 var topButton = document.getElementById('back-to-top');
 
 window.addEventListener('scroll', function () {
