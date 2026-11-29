@@ -8,53 +8,57 @@
     <meta name="author" content="Alex Zwiernik">
     <title>Pixie Stick&rsquo;s Bakery | Weekly Creations, Menu, and Events</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
-<body>
+<body id="top">
     <header>
-        <img class="logo" src="images/logo.svg" alt="Pixie Stick&rsquo;s cupcake logo">
+        <img class="logo" src="images/logo.svg" alt="Pixie Stick&rsquo;s cupcake logo" width="110" height="110">
         <h1>Pixie Stick&rsquo;s</h1>
         <p class="tagline">Small bites. Big sparkle.</p>
     </header>
-    <nav>
+    <nav aria-label="Main navigation">
         <ul>
-            <li><a href="index.html">Home</a></li>
+            <li><a href="#top" class="active">Home</a></li>
             <li><a href="#weekly">Weekly Creations</a></li>
             <li><a href="#menu">Menu</a></li>
             <li><a href="#events">Events</a></li>
         </ul>
     </nav>
     <main>
-        <section id="welcome">
-            <img class="banner" src="images/banner.svg" alt="Pastel banner covered in colorful sprinkles that reads Bake. Sprinkle. Smile.">
+        <section id="welcome" class="reveal">
+            <div class="hero-banner">
+                <img src="images/hero-bakery.jpg" alt="A bakery counter filled with colorful cupcakes, donuts, and cookies" width="1000" height="260" onerror="this.onerror=null;this.src='images/banner.svg'">
+                <p class="hero-text">Bake. Sprinkle. Smile.</p>
+            </div>
             <h2>Welcome to Pixie Stick&rsquo;s!</h2>
             <p>
                 Pixie Stick&rsquo;s is a brand-new bakery made for people who believe dessert should be fun. Every week our bakers dream up fresh, colorful treats, so there is always something new to try. Whether you are stopping in for a quick snack, picking out something for the kids, or planning a birthday or celebration, you can find everything you need right here: the weekly creations, the full menu, and upcoming bakery events.
             </p>
         </section>
 
-        <section id="weekly">
+        <section id="weekly" class="reveal">
             <h2>This Week&rsquo;s Creations</h2>
             <p>Our bakers make something new every week. Here is a peek at what is coming out of the oven.</p>
             <div class="cards">
-                <article class="card">
-                    <img src="images/cupcake.svg" alt="Illustration of a pink frosted cupcake topped with sprinkles and a cherry">
+                <article class="card reveal">
+                    <img src="images/cupcakes.jpg" alt="Pink frosted cupcakes topped with colorful sprinkles" width="300" height="300" loading="lazy" onerror="this.onerror=null;this.src='images/cupcake.svg'">
                     <h3>Rainbow Sprinkle Cupcake</h3>
                     <p>Vanilla cake, strawberry buttercream, and a generous shower of sprinkles.</p>
                 </article>
-                <article class="card">
-                    <img src="images/donut.svg" alt="Illustration of a pink glazed donut covered in sprinkles">
+                <article class="card reveal">
+                    <img src="images/donuts.jpg" alt="Pink glazed donuts covered in sprinkles" width="300" height="300" loading="lazy" onerror="this.onerror=null;this.src='images/donut.svg'">
                     <h3>Strawberry Glazed Donut</h3>
                     <p>A soft, fluffy donut dipped in a sweet strawberry glaze.</p>
                 </article>
-                <article class="card">
-                    <img src="images/cookie.svg" alt="Illustration of a chocolate chip cookie with colorful sprinkles">
+                <article class="card reveal">
+                    <img src="images/cookies.jpg" alt="Chocolate chip cookies with colorful sprinkles" width="300" height="300" loading="lazy" onerror="this.onerror=null;this.src='images/cookie.svg'">
                     <h3>Confetti Chip Cookie</h3>
                     <p>A chewy chocolate chip cookie with a pop of confetti sprinkles.</p>
                 </article>
             </div>
         </section>
 
-        <section id="menu">
+        <section id="menu" class="reveal">
             <h2>On the Menu</h2>
             <p>Our menu has a little something for every sweet tooth. Here are some of the favorites:</p>
             <ul class="menu-list">
@@ -65,7 +69,7 @@
             </ul>
         </section>
 
-        <section id="events">
+        <section id="events" class="reveal">
             <h2>Upcoming Events</h2>
             <p>Come celebrate with us! Here are some of the fun things we are planning:</p>
             <ul class="event-list">
@@ -79,5 +83,6 @@
         <p>&copy; 2026 Pixie Stick&rsquo;s Bakery</p>
         <p>Questions or special orders? <a href="mailto:help@pixiesticks.com">help@pixiesticks.com</a></p>
     </footer>
+    <button id="back-to-top" type="button" aria-label="Back to top">&uarr;</button>
 </body>
 </html>
